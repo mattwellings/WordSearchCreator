@@ -1,5 +1,5 @@
 /***************************************************************************
- *   Copyright (C) 2006-2023 M Wellings                                    *
+ *   Copyright (C) 2006-2026 M Wellings                                    *
  *   info@openforeveryone.co.uk                                            *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
@@ -32,7 +32,7 @@ class UpdateChecker : public QObject
 public:
     explicit UpdateChecker(QObject *parent = 0);
     void checkForUpdate(bool manual);
-    static QString getVersion() {return "1.3";}
+    static QString getVersion() {return "1.3.1";}
 
 private:
     QNetworkAccessManager *manager;

@@ -14,6 +14,9 @@ Please refer to [INSTALL](INSTALL) file
 
 ## Changes:
 
+### Version 1.3.1
+* Fixed word list repeating words on second page when there is no title.
+
 ### Version 1.3:
 * Word list now flows onto multiple pages if too large for one.
 * Answers can be drawn as outlines.
