@@ -1,5 +1,5 @@
 /***************************************************************************
- *   Copyright (C) 2006-2023 M Wellings                                    *
+ *   Copyright (C) 2006-2026 M Wellings                                    *
  *   info@openforeveryone.co.uk                                            *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
@@ -40,7 +40,7 @@ UpdateChecker::UpdateChecker(QObject *parent) :
 void UpdateChecker::checkForUpdate(bool manual = false)
 {
     QUrlQuery query;
-    QUrl url(QString("http://www.wordsearchcreator.org/update/%1/check.php").arg(getVersion()));
+    QUrl url(QString("https://wordsearchcreator.org/update/%1/check.php").arg(getVersion()));
     if (manual)
         query.addQueryItem("type", "manual");
     else
@@ -71,7 +71,7 @@ void UpdateChecker::updateReplyFinished(QNetworkReply* reply)
     if (reply->error()!=QNetworkReply::NoError)
     {
         if (manualRequest) //If the check was manual and there was an error then show the browser.
-            QDesktopServices::openUrl(QUrl(QString("http://wordsearchcreator.org/update/").append(getVersion())));
+            QDesktopServices::openUrl(QUrl(QString("https://wordsearchcreator.org/update/").append(getVersion())));
         //If the check was automatic and there was an error we ignore it.
         return;
     }
@@ -96,7 +96,7 @@ void UpdateChecker::updateReplyFinished(QNetworkReply* reply)
     {
         //If the request was manual then show the website
         if (manualRequest)
-            QDesktopServices::openUrl(QUrl(QString("http://wordsearchcreator.org/update/").append(getVersion())));
+            QDesktopServices::openUrl(QUrl(QString("https://wordsearchcreator.org/update/").append(getVersion())));
         return;
     }
 
