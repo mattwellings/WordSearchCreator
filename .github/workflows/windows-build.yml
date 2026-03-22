@@ -14,7 +14,7 @@ jobs:
     
     steps:
     - name: Install Qt
-      uses: jurplel/install-qt-action@v3
+      uses: jurplel/install-qt-action@v4
       with:
         version: '5.15.2'
         host: 'windows'
@@ -22,7 +22,9 @@ jobs:
         arch: 'win64_mingw81'
         archives: 'x86_64 qtsvg qtbase'
         cache: 'true'
-    - uses: actions/checkout@v3
+
+    - name: Checkout
+      uses: actions/checkout@v6
     
     - name: qmake
       run: qmake
