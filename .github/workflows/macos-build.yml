@@ -11,7 +11,6 @@ jobs:
   build:
     runs-on: macos-latest
     steps:
-    - uses: actions/checkout@v3
     
     - name: Install Qt
       uses: jurplel/install-qt-action@v3
@@ -23,6 +22,9 @@ jobs:
         arch: 'clang_64'
         archives: 'qtsvg qtbase qttools'
         cache: 'true'
+
+    - name: Checkout
+      uses: actions/checkout@v6
     
     - name: Build
       run: |
