@@ -102,7 +102,7 @@ void WordSearchDrawer::calcPageCount(QPainter *painter)
     int boxsize = painter->fontMetrics().height();
     int WordSearchPixelHeight = (boxsize * doc->ws->YSize())+1;
     painter->setFont(doc->getTitleFont());
-    int yo;
+    int yo = 0;
     pageCount = 1;
     firstWordOnPage.clear();
     uint wordsOnPreviousPages = 0;
@@ -117,7 +117,6 @@ void WordSearchDrawer::calcPageCount(QPainter *painter)
             yo += WordSearchPixelHeight;
             painter->setFont(WordsFont);
         }
-        else { yo = 0; }
         int spaceHeightInLines = ((h-(yo)) / lineHeight)-1;
         if (spaceHeightInLines < 1)
         {
