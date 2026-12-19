@@ -1,5 +1,5 @@
 /***************************************************************************
- *   Copyright (C) 2006-2024 M Wellings                                    *
+ *   Copyright (C) 2006-2026 M Wellings                                    *
  *   info@openforeveryone.co.uk                                            *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
@@ -50,6 +50,7 @@ WordSearchDoc::WordSearchDoc(QWidget *parent)
     hlSolid=true;
     showPageNumber = showPageNumberType::PageNumberMultipage;
     showPageCount = true;
+    cellSize = 100;
 }
 
 void WordSearchDoc::Create()
@@ -213,6 +214,11 @@ void WordSearchDoc::setEditedState(bool edited)
 {
     this->edited=edited;
     emit EditedStateChanged(edited);
+}
+
+void WordSearchDoc::setCellSize(int cellSize)
+{
+    this->cellSize=cellSize;
 }
 
 void WordSearchDoc::setAutoResize(int autosize)
@@ -408,6 +414,7 @@ int WordSearchDoc::OpenFromIO(QIODevice &file)
         GridColor.setNamedColor(DEFormat.firstChildElement("Grid").attribute("color","black"));
         setGridColor(GridColor);
         setGridWidth(DEFormat.firstChildElement("Grid").attribute("Width","0").toDouble());
+        setCellSize(DEFormat.firstChildElement("cellSize").attribute("Width","100").toInt());
         
         ws->resetgrid();
         QDomElement DELetters = wordsearch.firstChildElement("Letters");
@@ -572,6 +579,7 @@ bool WordSearchDoc::saveToIO(QIODevice &file){
         DEGrid.setAttribute ("Visible","no");
     DEGrid.setAttribute ( "Width",getGridWidth());
     DEGrid.setAttribute( "color", getGridColor().name());
+    DEGrid.setAttribute ( "cellSize",getCellSize());
     
     QDomElement DEWSFont = doc.createElement("WSFont");
     DEFormat.appendChild(DEWSFont);

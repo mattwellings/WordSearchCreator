@@ -1,5 +1,5 @@
 /***************************************************************************
- *   Copyright (C) 2006-2024 M Wellings                                    *
+ *   Copyright (C) 2006-2026 M Wellings                                    *
  *   info@openforeveryone.co.uk                                            *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
@@ -54,6 +54,7 @@ public:
     double getGridWidth() {return gridWidth;}
     bool getEdited() {return edited;}
     bool getShowCreatorLabel() {return showCreatorLabel;}
+    double getCellSize() {return cellSize;}
     QString getTitle();
     uint numwordsplaced();
     double topMargin, leftMargin, rightMargin, bottomMargin;
@@ -107,6 +108,7 @@ private:
     QString footer;
     showPageNumberType showPageNumber;
     bool showPageCount;
+    int cellSize;
 
 public slots:
     void setWSFont(QFont WSFont);
@@ -139,6 +141,7 @@ public slots:
     void setFooter(QString footer) {this->footer = footer; setEditedState(true);}
     void setShowPageNumber(showPageNumberType showPageNumber) {this->showPageNumber = showPageNumber;}
     void setShowPageCount(bool showPageCount) {this->showPageCount = showPageCount;}
+    void setCellSize(int cellSize);
     int OpenFromIO(QIODevice &file);
 
 signals:

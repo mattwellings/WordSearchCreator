@@ -1,5 +1,5 @@
 /***************************************************************************
- *   Copyright (C) 2006-2024 M Wellings                                    *
+ *   Copyright (C) 2006-2026 M Wellings                                    *
  *   info@openforeveryone.co.uk                                            *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
@@ -71,7 +71,7 @@ void WordSearchDrawer::paintEvent(QPaintEvent *event)
     }
     else {
         painter.setFont(doc->getWSFont());
-        boxsize = painter.fontMetrics().height();
+        boxsize = painter.fontMetrics().height() * (doc->getCellSize() / 100.0f);
         int WordSearchPixelwidth = (boxsize * doc->ws->XSize());
         int WordSearchPixelheight = (boxsize * doc->ws->YSize());
         int xo = (width()/scale-WordSearchPixelwidth)/2,yo = (height()/scale-WordSearchPixelheight)/2;
@@ -99,7 +99,7 @@ void WordSearchDrawer::calcPageCount(QPainter *painter)
     painter->setFont(WordsFont);
     int lineHeight = painter->fontMetrics().height();
     painter->setFont(doc->getWSFont());
-    int boxsize = painter->fontMetrics().height();
+    int boxsize = painter->fontMetrics().height() * (doc->getCellSize() / 100.0f);
     int WordSearchPixelHeight = (boxsize * doc->ws->YSize())+1;
     painter->setFont(doc->getTitleFont());
     int yo = 0;
@@ -148,7 +148,7 @@ void WordSearchDrawer::drawWorksheetPage(QPainter *painter, int w, int h, int pa
 {
     int xo, yo;
     painter->setFont(doc->getWSFont());
-    int boxsize = painter->fontMetrics().height();
+    int boxsize = painter->fontMetrics().height() * (doc->getCellSize() / 100.0f);
     int WordSearchPixelWidth = (boxsize * doc->ws->XSize())+1;
     int WordSearchPixelHeight = (boxsize * doc->ws->YSize())+1;
     int DpiX=painter->device()->logicalDpiX();
@@ -450,7 +450,7 @@ void WordSearchDrawer::Copy()
     QImage aimage(1,1,QImage::Format_ARGB32);
     QPainter apainter(&aimage);
     apainter.setFont(doc->getWSFont());
-    int boxsize = apainter.fontMetrics().height();
+    int boxsize = apainter.fontMetrics().height() * (doc->getCellSize() / 100.0f);
     int WordSearchPixelwidth = (boxsize * doc->ws->XSize())+1;
     int WordSearchPixelheight = (boxsize * doc->ws->YSize())+1;
     QPixmap wsimage(WordSearchPixelwidth,WordSearchPixelheight);
@@ -496,7 +496,7 @@ void WordSearchDrawer::drawWordSearch(QPainter *painter, bool screen)
     uint i;
     double DpiX=painter->device()->logicalDpiX();
     painter->setFont(doc->getWSFont());
-    boxsize = painter->fontMetrics().height();
+    boxsize = painter->fontMetrics().height() * (doc->getCellSize() / 100.0f);
     QPen boxpen;
     boxpen.setColor(doc->getGridColor());
     qreal gridPixleWidth;

@@ -1,5 +1,5 @@
 /***************************************************************************
- *   Copyright (C) 2006-2024 M Wellings                                    *
+ *   Copyright (C) 2006-2026 M Wellings                                    *
  *   info@openforeveryone.co.uk                                            *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
@@ -73,6 +73,7 @@ void appearanceDialog::setDoc(WordSearchDoc *wsd)
     gridlinewidthSpinBox->setValue(gridWidth);
     showGridCheckBox->setChecked(wsd->getShowGrid());
     outlineRadioButton->setChecked(!wsd->getHLSolid());
+    cellSizeSpinBox->setValue(wsd->getCellSize());
 }
 
 QString appearanceDialog::fontstring(QFont font)
@@ -170,6 +171,7 @@ void appearanceDialog::gridWidthChange(double width)
     //gridlineframe->setLineWidth(width);
 }
 
+
 void appearanceDialog::okPressed()
 {
     wsd->setTitleFont(titleFont);
@@ -184,5 +186,6 @@ void appearanceDialog::okPressed()
     wsd->setGridColor(gridColor);
     wsd->setGridWidth(gridWidth);
     wsd->setShowGrid(showGridCheckBox->isChecked());
+    wsd->setCellSize(cellSizeSpinBox->value());
     accept();
 }
