@@ -443,7 +443,7 @@ void MainWindow::download()
 
 void MainWindow::ShowAbout()
 {
-    QDialog *aboutDialog = new QDialog;
+    QDialog *aboutDialog = new QDialog(this);
     QLabel *label = new QLabel(aboutDialog);
     label->setObjectName(QString::fromUtf8("label"));
     label->setPixmap(QPixmap(QString::fromUtf8(":/images/about.png")));
