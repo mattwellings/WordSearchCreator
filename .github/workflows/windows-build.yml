@@ -67,9 +67,9 @@ jobs:
 
     - name: Download NSIS
       run: |
-         Invoke-WebRequest https://sf-west-interserver-1.dl.sourceforge.net/project/nsis/NSIS%203/3.11/nsis-3.11.zip?viasf=1 -OutFile .\nsis-3.11.zip
-         Expand-Archive .\nsis-3.11.zip -DestinationPath .\
-         .\nsis-3.11\makensis.exe /VERSION
+         Invoke-WebRequest https://sf-west-interserver-1.dl.sourceforge.net/project/nsis/NSIS%203/3.13/nsis-3.13.zip -UserAgent "WordSearchCreator GutHub Runner" -OutFile .\nsis-3.13.zip
+         Expand-Archive .\nsis-3.13.zip -DestinationPath .\
+         .\nsis-3.13\makensis.exe /VERSION
 
     - name: Build installer
       run: |
@@ -78,7 +78,7 @@ jobs:
          cp .\dist\plugins\platforms\qwindows.dll .\dist\
          cp .\dist\plugins\styles\qwindowsvistastyle.dll .\dist\
          cd dist
-         ..\nsis-3.11\makensis.exe wscinstaller.nsi
+         ..\nsis-3.13\makensis.exe wscinstaller.nsi
 
     - name: Archive installer
       uses: actions/upload-artifact@v4
