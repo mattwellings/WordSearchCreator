@@ -1,5 +1,5 @@
 /***************************************************************************
- *   Copyright (C) 2006-2023 M Wellings                                    *
+ *   Copyright (C) 2006-2026 M Wellings                                    *
  *   info@openforeveryone.co.uk                                            *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
@@ -23,6 +23,7 @@
 #include "ui_appearance.h"
 
 class WordSearchDoc;
+class WordSearchDrawer;
 
 class appearanceDialog : public QDialog, private Ui::appearance
 {
@@ -45,8 +46,9 @@ private:
     QColor hlColor;
     QColor gridColor;
     double gridWidth;
+    WordSearchDoc *previewdoc;
 
-public slots:
+private slots:
     void titleFontPressed();
     void wsFontPressed();
     void wlFontPressed();
@@ -58,6 +60,7 @@ public slots:
     void gridColorPressed();
     void okPressed();
     void gridWidthChange(double width);
+    void updatePreview();
 };
 
 #endif

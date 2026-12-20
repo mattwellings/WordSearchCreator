@@ -41,6 +41,8 @@ WordSearchDrawer::WordSearchDrawer(WordSearchDoc *doc, QWidget *parent)
     scale = 1;
     this->setSizePolicy(QSizePolicy::Minimum, QSizePolicy::Minimum);
     answering = false;
+    wspwidth = 10;
+    wspheight = 10;
     connect(doc, SIGNAL(EditedStateChanged(bool)), this, SLOT(update()));
 }
 
@@ -277,7 +279,7 @@ void WordSearchDrawer::setAutoResize(int autosize)
 QSize WordSearchDrawer::sizeHint() const
 {
     if (!viewMode)
-        return QSize(wspwidth,wspheight)*scale;
+        return QSize(wspwidth + 50, wspheight+ 50) * scale;
     else return QSize(logicalDpiX() * doc->pageWidth + 50, (logicalDpiY() * doc->pageHeight + 25) * getPageCount() + 25) * scale;
 }
 

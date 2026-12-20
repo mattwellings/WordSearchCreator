@@ -1,0 +1,27 @@
+<WSCXML>
+ <Worksheet>
+  <Wordsearch ShowAnswers="yes" ShowWords="yes" ysize="1" xsize="6">
+   <Format>
+    <Grid cellSize="100" Width="0" color="#000000"/>
+    <WSFont qtFontDescription="URW Gothic L,20,-1,5,25,0,0,0,0,0" color="#000000"/>
+    <TitleFont qtFontDescription="URW Gothic L,28,-1,5,25,0,0,0,0,0" color="#000000"/>
+    <WordsFont qtFontDescription="URW Gothic L,20,-1,5,25,0,0,0,0,0" color="#000000"/>
+    <Background color="#ffffff"/>
+    <Highlight style="solid" color="#0000ff"/>
+   </Format>
+   <AllowedDirections Direction2="Yes" Direction5="No" Direction7="No" Direction1="No" Direction0="No" Direction6="No" Direction3="No" Direction4="Yes"/>
+   <Letters>
+    <Letter YPos="0" XPos="0">l</Letter>
+    <Letter YPos="0" XPos="1">w</Letter>
+    <Letter YPos="0" XPos="2">o</Letter>
+    <Letter YPos="0" XPos="3">r</Letter>
+    <Letter YPos="0" XPos="4">d</Letter>
+    <Letter YPos="0" XPos="5">f</Letter>
+   </Letters>
+   <Words Order="UserDefined" SpaceBehaviour="FillSpace">
+    <Word Direction="2" ListPos="0" StartYPos="1" Used="yes" EndXPos="5" EndYPos="1" StartXPos="2">word</Word>
+   </Words>
+   <Mask/>
+  </Wordsearch>
+ </Worksheet>
+</WSCXML>

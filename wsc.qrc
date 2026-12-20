@@ -21,5 +21,6 @@
     </qresource>
     <qresource prefix="/template">
         <file>blank.wsh</file>
+        <file>preview.wsh</file>
     </qresource>
 </RCC>

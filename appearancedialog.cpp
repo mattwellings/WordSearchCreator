@@ -21,6 +21,7 @@
 #include <QColorDialog>
 
 #include "wordsearchdoc.h"
+#include "wordsearchdrawer.h"
 
 #include "appearancedialog.h"
 
@@ -40,6 +41,16 @@ appearanceDialog::appearanceDialog(QWidget *parent)
     connect(buttonBox, SIGNAL(accepted()), this, SLOT(okPressed()));
     connect(gridColorButton, SIGNAL(clicked()), this, SLOT(gridColorPressed()));
     connect(gridlinewidthSpinBox, SIGNAL(valueChanged(double)), this, SLOT(gridWidthChange(double)));
+    connect(cellSizeSpinBox,  SIGNAL(valueChanged(int)), this, SLOT(updatePreview()));
+    connect(outlineRadioButton,  SIGNAL(toggled(bool)), this, SLOT(updatePreview()));
+    connect(showGridCheckBox,  SIGNAL(toggled(bool)), this, SLOT(updatePreview()));
+    previewdoc = new WordSearchDoc(this);
+    WordSearchDrawer *previewDrawer = new WordSearchDrawer(previewdoc);
+    previewdoc->Open(":/template/preview.wsh");
+    previewDrawer->screenLayout();
+    horizontalLayout_3->addStretch();
+    horizontalLayout_3->addWidget(previewDrawer);
+    horizontalLayout_3->addStretch();
 }
 
 void appearanceDialog::setDoc(WordSearchDoc *wsd)
@@ -74,6 +85,7 @@ void appearanceDialog::setDoc(WordSearchDoc *wsd)
     showGridCheckBox->setChecked(wsd->getShowGrid());
     outlineRadioButton->setChecked(!wsd->getHLSolid());
     cellSizeSpinBox->setValue(wsd->getCellSize());
+    updatePreview();
 }
 
 QString appearanceDialog::fontstring(QFont font)
@@ -106,6 +118,7 @@ void appearanceDialog::wsFontPressed()
     wsFont = QFontDialog::getFont(&ok, wsfontLabel->font(), this, "Word Search Font", QFontDialog::DontUseNativeDialog);
     wsfontLabel->setFont(wsFont);
     wsfontLabel->setText(wsfontLabel->font().family());
+    updatePreview();
 }
 
 void appearanceDialog::wsColorPressed()
@@ -117,6 +130,7 @@ void appearanceDialog::wsColorPressed()
         wsColor=color;
     palette.setColor(QPalette::Active, QPalette::WindowText, wsColor);
     wsfontLabel->setPalette(palette);
+    updatePreview();
 }
 
 void appearanceDialog::wlFontPressed()
@@ -144,6 +158,7 @@ void appearanceDialog::bgColorPressed()
     color=(QColorDialog::getColor(bgColor, this));
     if (color.isValid())
         bgColor=color;
+    updatePreview();
 }
 
 void appearanceDialog::hlColorPressed()
@@ -152,6 +167,7 @@ void appearanceDialog::hlColorPressed()
     color=(QColorDialog::getColor(hlColor, this));
     if (color.isValid())
         hlColor=color;
+    updatePreview();
 }
 
 void appearanceDialog::gridColorPressed()
@@ -163,14 +179,28 @@ void appearanceDialog::gridColorPressed()
         gridColor=color;
     palette.setColor(QPalette::Active, QPalette::WindowText, gridColor);
     //gridlineframe->setPalette(palette);
+    updatePreview();
 }
 
 void appearanceDialog::gridWidthChange(double width)
 {
     gridWidth = width;
     //gridlineframe->setLineWidth(width);
+    updatePreview();
 }
 
+void appearanceDialog::updatePreview()
+{
+    previewdoc->setWSFont(wsFont);
+    previewdoc->setWSColor(wsColor);
+    previewdoc->setBgColor(bgColor);
+    previewdoc->setHlColor(hlColor);
+    previewdoc->setHlSolid(solidRadioButton->isChecked());
+    previewdoc->setGridColor(gridColor);
+    previewdoc->setGridWidth(gridWidth);
+    previewdoc->setShowGrid(showGridCheckBox->isChecked());
+    previewdoc->setCellSize(cellSizeSpinBox->value());
+}
 
 void appearanceDialog::okPressed()
 {
