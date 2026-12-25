@@ -19,6 +19,8 @@
 
 #include <QFontDialog>
 #include <QColorDialog>
+#include <QResizeEvent>
+#include <QDebug>
 
 #include "wordsearchdoc.h"
 #include "wordsearchdrawer.h"
@@ -47,6 +49,7 @@ appearanceDialog::appearanceDialog(QWidget *parent)
     previewdoc = new WordSearchDoc(this);
     WordSearchDrawer *previewDrawer = new WordSearchDrawer(previewdoc);
     previewdoc->Open(":/template/preview.wsh");
+    previewDrawer->setSizePolicy(QSizePolicy::Minimum, QSizePolicy::Minimum);
     previewDrawer->screenLayout();
     horizontalLayout_3->addStretch();
     horizontalLayout_3->addWidget(previewDrawer);

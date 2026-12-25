@@ -1,5 +1,5 @@
 /***************************************************************************
- *   Copyright (C) 2006-2024 M Wellings                                    *
+ *   Copyright (C) 2006-2026 M Wellings                                    *
  *   info@openforeveryone.co.uk                                            *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
@@ -32,15 +32,16 @@ class WordSearchDrawer : public QWidget
 public:
     WordSearchDrawer(WordSearchDoc *doc, QWidget *parent = 0);
     WordSearchDoc *doc;
-    QSize sizeHint() const;
+    QSize sizeHint() const override;
+    QSize minimumSizeHint() const override;
     int getPageCount() const {return pageCount;}
 
 protected:
-    void paintEvent(QPaintEvent *event);
-    void mouseMoveEvent(QMouseEvent *event);
-    void mousePressEvent(QMouseEvent *event);
-    void mouseReleaseEvent(QMouseEvent *event);
-    void wheelEvent(QWheelEvent* event);
+    void paintEvent(QPaintEvent *event) override;
+    void mouseMoveEvent(QMouseEvent *event) override;
+    void mousePressEvent(QMouseEvent *event) override;
+    void mouseReleaseEvent(QMouseEvent *event) override;
+    void wheelEvent(QWheelEvent* event) override;
 
 private:
     bool viewMode;
@@ -48,6 +49,7 @@ private:
     void drawWordSearch(QPainter *painter, bool screen);
     void drawAnswer(QPainter *painter, int x1, int y1, int x2, int y2);
     void calcPageCount(QPainter *painter);
+    QSize calculateWSSize() const;
     double scale;
     int wspwidth;
     int wspheight;

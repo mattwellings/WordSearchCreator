@@ -87,6 +87,15 @@ void WordSearchDrawer::paintEvent(QPaintEvent *event)
     setMinimumSize(sizeHint());
 }
 
+QSize WordSearchDrawer::calculateWSSize() const
+{
+    QFontMetrics fm = QFontMetrics(doc->getWSFont());
+    int boxsize = fm.height() * (doc->getCellSize() / 100.0f);
+    int WordSearchPixelwidth = (boxsize * doc->ws->XSize());
+    int WordSearchPixelheight = (boxsize * doc->ws->YSize());
+    return QSize(WordSearchPixelwidth, WordSearchPixelheight);
+}
+
 void WordSearchDrawer::calcPageCount(QPainter *painter)
 {
     int w = logicalDpiX() * doc->pageWidth;
@@ -172,7 +181,7 @@ void WordSearchDrawer::drawWorksheetPage(QPainter *painter, int w, int h, int pa
         painter->setPen(doc->getTitleColor());
         painter->drawText(0, yo, w, painter->fontMetrics().height(), Qt::AlignCenter , doc->getTitle());
         yo += painter->fontMetrics().height()*1.2;
-    }    
+    }
     if (pageNumber==1)
     {
         painter->save();
@@ -279,8 +288,17 @@ void WordSearchDrawer::setAutoResize(int autosize)
 QSize WordSearchDrawer::sizeHint() const
 {
     if (!viewMode)
-        return QSize(wspwidth + 50, wspheight+ 50) * scale;
+    {
+        QSize wssize = calculateWSSize();
+        QSize size = QSize(wssize.width() + 50, wssize.height() + 50) * scale;
+        return size;
+    }
     else return QSize(logicalDpiX() * doc->pageWidth + 50, (logicalDpiY() * doc->pageHeight + 25) * getPageCount() + 25) * scale;
+}
+
+QSize WordSearchDrawer::minimumSizeHint() const
+{
+    return sizeHint();
 }
 
 void WordSearchDrawer::setScale(double scale)
