@@ -25,7 +25,6 @@
 #include <QPainter>
 #include <QtMath>
 #include <QClipboard>
-#include <QDebug>
 
 #include "wordsearchdrawer.h"
 
@@ -290,7 +289,7 @@ QSize WordSearchDrawer::sizeHint() const
     if (!viewMode)
     {
         QSize wssize = calculateWSSize();
-        QSize size = QSize(wssize.width() + 50, wssize.height() + 50) * scale;
+        QSize size = QSize(wssize.width() + 25, wssize.height() + 25) * scale;
         return size;
     }
     else return QSize(logicalDpiX() * doc->pageWidth + 50, (logicalDpiY() * doc->pageHeight + 25) * getPageCount() + 25) * scale;

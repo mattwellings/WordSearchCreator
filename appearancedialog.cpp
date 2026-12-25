@@ -49,11 +49,10 @@ appearanceDialog::appearanceDialog(QWidget *parent)
     previewdoc = new WordSearchDoc(this);
     WordSearchDrawer *previewDrawer = new WordSearchDrawer(previewdoc);
     previewdoc->Open(":/template/preview.wsh");
-    previewDrawer->setSizePolicy(QSizePolicy::Minimum, QSizePolicy::Minimum);
+    previewDrawer->setScale(2);
+    previewDrawer->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
     previewDrawer->screenLayout();
-    horizontalLayout_3->addStretch();
     horizontalLayout_3->addWidget(previewDrawer);
-    horizontalLayout_3->addStretch();
 }
 
 void appearanceDialog::setDoc(WordSearchDoc *wsd)
